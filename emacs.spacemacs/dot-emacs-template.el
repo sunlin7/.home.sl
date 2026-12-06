@@ -45,8 +45,7 @@
           rainbow-delimiters
           tern
           tide
-          vi-tilde-fringe
-          xcscope))
+          vi-tilde-fringe))
   (setq sl-configuration-layers
         '(auto-completion
           better-defaults
@@ -96,6 +95,7 @@
               epub
               eww
               git
+              (harper :variables harper-ls-enabled-modes '(c-mode c++-mode c-ts-mode c++-ts-mode lua-mode python-mode))
               imenu-list
               ietf
               llm-client
@@ -152,9 +152,6 @@
        (add-hook 'pdf-view-mode-hook #'pdf-view-themed-minor-mode)
        (custom-set-variables '(pdf-view-restore-filename (locate-user-emacs-file ".cache/pdf-view-restore"))))
      (unless (equal portable-home-dir portable-root-dir) ; not on a branch machine
-       (when-let* ((default-directory portable-home-dir)
-                   (paths (file-expand-wildcards ".local/LanguageTool*/languagetool-commandline.jar" t)))
-         (add-to-list 'sl-configuration-layers `(languagetool :variables langtool-language-tool-jar ,(car paths))))
        (when (file-exists-p (expand-file-name ".wl" portable-home-dir))
          (add-to-list 'sl-packages-list 'wanderlust))))
 
