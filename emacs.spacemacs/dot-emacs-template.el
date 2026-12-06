@@ -88,7 +88,8 @@
                      c-c++-backend 'lsp-clangd)
               (chinese :variables chinese-default-input-method t
                        chinese-enable-avy-pinyin nil)
-              (claude-code :variables claude-code-ide-terminal-backend 'ghostel)
+              (codex :variables codex-ide-emacs-context-policy nil
+                     codex-ide-want-mcp-bridge t)
               cmake
               csv
               django
