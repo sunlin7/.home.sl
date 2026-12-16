@@ -22,10 +22,10 @@
        (type "NOTE(n)" "|" "(k)" "|")))
    '(org-todo-keyword-faces '(("NOTE" . '(:foreground "#875f00"))))
    '(org-src-fontify-natively t)
-   '(org-agenda-files '("personal.org"  ; file path relate to org-directory
-                        "todo.org"
+   '(org-agenda-files '("todo.org"      ; file path relate to org-directory
+                        "note.org"
                         "memory.org"
-                        "note.org"))
+                        "personal.org"))
    '(org-agenda-start-on-weekday nil)
    '(org-agenda-span 14)
    '(org-agenda-include-diary t)
