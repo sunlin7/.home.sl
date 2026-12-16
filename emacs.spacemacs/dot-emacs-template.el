@@ -20,10 +20,11 @@
    '(native-comp-async-env-modifier-form  ; driver or compiler options
      `(setq native-comp-driver-options '(,(concat "-B" (expand-file-name "../lib/" invocation-directory)))))))
 
-(defvar sl-savefile-dir (if-let* ((save-dir (expand-file-name ".emacs.save/" (or (getenv "OHOME") (getenv "HOME"))))
-                                  (_ (file-exists-p save-dir)))
-                            save-dir
-                          user-emacs-directory))
+(defvar sl-savefile-dir (or (seq-some #'(lambda (x) (when-let* ((save-dir (expand-file-name ".share" x))
+                                                               ((file-exists-p save-dir)))
+                                                     save-dir))
+                                     (list (getenv "OHOME") (getenv "HOME")))
+                            user-emacs-directory))
 
 (load (expand-file-name ".home.sl/emacs.spacemacs/init" portable-home-dir))
 

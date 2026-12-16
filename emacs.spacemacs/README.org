@@ -1,5 +1,5 @@
 #+TITLE: My emacs configuration
-#+INCLUDE: ~/.emacs.save/org/common_header.org
+#+INCLUDE: ~/.share/org/common_header.org
 
 This is my =.emacs= configuration for emacs31 on Ubuntu 22.04.
 It depends on the [[https://github.com/syl20bnr/spacemacs/commits/develop][Spacemacs develop branch]].
@@ -8,7 +8,7 @@ It depends on the [[https://github.com/syl20bnr/spacemacs/commits/develop][Space
 The =sl-packages-list= records the package dependencies.
 The =sl-savefile-dir= can change savefile folder out of .emacs.d directory.
 #+BEGIN_SRC emacs-lisp :tangle dot-emacs.el
-  (defvar sl-savefile-dir (expand-file-name ".emacs.save/" portable-home-dir))
+  (defvar sl-savefile-dir (expand-file-name ".share/" portable-home-dir))
 #+END_SRC
 
 If the =sl-modules= file exists, it will be loaded.
